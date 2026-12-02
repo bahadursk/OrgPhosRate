@@ -1,0 +1,8 @@
+name,smiles,lambda_p_nm
+benzophenone,O=C(c1ccccc1)c1ccccc1,450
+naphthalene,c1ccc2ccccc2c1,
+4-bromobenzophenone,O=C(c1ccccc1)c1ccc(Br)cc1,
+carbazole,c1ccc2c(c1)[nH]c1ccccc12,
+dibenzothiophene,c1ccc2c(c1)sc1ccccc12,480
+coronene,c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61,
+not a molecule,C1CC(,

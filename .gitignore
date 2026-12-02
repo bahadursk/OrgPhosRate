@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Withheld until the paper is published (kept locally, not on GitHub)
+data/
+colab/OrgPhosRate_colab.zip
+results/oof_predictions.csv
+results/features_used.csv
+results/external_predictions.csv
+results/benchmark/oof_cv.csv
+results/benchmark/oof_loco.csv
+results/benchmark/uncertainty_oof.csv
+results/benchmark/external_77K_predictions.csv
+results/benchmark/mpnn_oof_cv_*.csv
+results/benchmark/exploratory/mpnn_oof_cv_*.csv
+
+# Models, results and figures withheld until the paper is published
+results/
+figures/
+colab/
+examples/predict_example_output.csv

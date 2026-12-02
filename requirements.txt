@@ -1,0 +1,13 @@
+rdkit>=2024.3
+scikit-learn>=1.4
+lightgbm>=4.0
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+joblib>=1.3
+tblite>=0.4      # GFN2-xTB descriptors (main model)
+ase>=3.23
+# optional, only for src/mpnn_benchmark.py
+# chemprop>=2.1
+# torch>=2.2

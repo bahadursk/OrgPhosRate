@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it as below and cite the original papers listed in data/sources.csv."
+title: "OrgPhosRate: experimental phosphorescence rate constants (kp) of organic room-temperature phosphors and a kp prediction model"
+abstract: "Curated, source-traced experimental kp values (kp = Phi_p / (Phi_isc * tau_p)) for heavy-metal-free organic phosphors with RDKit-validated structures, organised by molecular class, plus a comparative benchmark of machine-learning models for kp."
+type: software
+authors:
+  - family-names: "LASTNAME"
+    given-names: "FIRSTNAME"
+    affiliation: "AFFILIATION"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+version: 0.2.0
+date-released: 2026-11-30
+license: MIT
+keywords:
+  - room-temperature phosphorescence
+  - phosphorescence rate constant
+  - triplet excitons
+  - machine learning
+  - cheminformatics
+repository-code: "https://github.com/bahadursk/OrgPhosRate"
+# doi: "10.5281/zenodo.XXXXXXX"                              # fill in after a Zenodo release
