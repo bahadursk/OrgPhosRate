@@ -31,14 +31,14 @@ def main():
     e = e[~e.in_RT_pool].reset_index(drop=True)
     summ = {'n': int(len(e)), 'removed_as_in_training': removed}
     train_mean = __import__('pools').solid().log10_kp.mean()
-    for tag, f in (('main', 'kp_model.joblib'), ('fast', 'kp_model_fast.joblib')):
+    for tag, f in (('main', 'kp_model.joblib'),):
         p = predict(joblib.load(os.path.join(OUT, f)), e.smiles)
         e[f'pred_{tag}'] = p
         summ[tag] = dict(MAE=float(np.mean(np.abs(p - e.log10_kp))), spearman=float(spearmanr(p, e.log10_kp).correlation))
     summ['TDDFT'] = dict(MAE=float(np.mean(np.abs(e.tddft_log10_kp - e.log10_kp))),
                          spearman=float(spearmanr(e.tddft_log10_kp, e.log10_kp).correlation))
     summ['mean_predictor_MAE'] = float(np.mean(np.abs(e.log10_kp - train_mean)))
-    e[['name', 'smiles', 'molecular_class', 'log10_kp', 'tddft_log10_kp', 'pred_main', 'pred_fast']].to_csv(
+    e[['name', 'smiles', 'molecular_class', 'log10_kp', 'tddft_log10_kp', 'pred_main']].to_csv(
         os.path.join(OUT, 'external_predictions.csv'), index=False)
     json.dump(summ, open(os.path.join(OUT, 'external_summary.json'), 'w'), indent=1)
     print(json.dumps(summ, indent=1))

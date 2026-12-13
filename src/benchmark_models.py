@@ -1,13 +1,12 @@
-"""Comparative study of kp models (manuscript Table 2 / Fig. 3 and SI).
+"""Comparative study of kp models.
 
 For every feature set x model:
   * grouped 5-fold CV by protio skeleton, 10 repeats (MAE, RMSE, R2, Spearman; also on the measured-kp subset
     and per molecular class, with the signed bias),
   * leave-one-class-out (LOCO): each molecular class with >= 3 molecules is held out in turn,
   * external test on the de Souza 2019 77 K benchmark (molecules not in the training pool).
-Then data-pool variants (measured only / + estimates / + RT solution / + 77 K) for the leading models, and
-the uncertainty calibration of the Gaussian process and of the tree ensembles.
-The message-passing neural networks (Chemprop) are run by mpnn_benchmark.py on the same splits.
+Training-pool variants and uncertainty calibration are run by data_variants.py, and the message-passing neural
+network (Chemprop) by mpnn_benchmark.py, on the same splits.
 Outputs in results/benchmark/.
 """
 import json
@@ -38,7 +37,7 @@ sys.path.insert(0, D)
 from feature_sets import FEATURE_SETS, assemble, blocks  # noqa: E402
 from pools import benchmark_77K, solid, solution_extra  # noqa: E402
 
-OUT = os.path.join(D, '..', 'results', 'benchmark')
+OUT = os.environ.get('KP_BENCHMARK_OUT', os.path.join(D, '..', 'results', 'benchmark'))
 os.makedirs(OUT, exist_ok=True)
 REPEATS = int(os.environ.get('KP_REPEATS', 10))
 MIN_CLASS = 3

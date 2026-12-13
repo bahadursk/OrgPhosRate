@@ -1,13 +1,9 @@
-# Data licence (suggested): CC BY 4.0
+# Data licence
 
-Code in this repository is MIT-licensed (see LICENSE). The curated data files in `data/`
-are suggested to be released under Creative Commons Attribution 4.0 International
-(https://creativecommons.org/licenses/by/4.0/).
+The code in this repository is released under the MIT licence (see `LICENSE`).
 
-Why CC BY 4.0: it is what Scientific Data, Zenodo and most chemistry data journals expect,
-and it requires users to credit the dataset. The numbers themselves are facts reported in
-published papers; this licence covers the curation (structures, provenance, derived kp).
-Every row keeps the DOI and table/figure location of its source; please cite those papers.
+The curated data files in `data/` are released under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
 
-Before release, check that no publisher figure or table images are redistributed (only
-numbers and SMILES are included here).
+The values in the dataset were reported in published papers. Every row keeps the DOI and the table, figure or page
+of its source; please cite those papers together with this dataset.

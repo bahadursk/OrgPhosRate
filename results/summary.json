@@ -1,0 +1,213 @@
+{
+ "n_structures": 87,
+ "n_groups": 79,
+ "n_classes": {
+  "Arylamines and N-donor heterocycles (carbazole, phenoxazine, acridan)": 23,
+  "Heavy-atom Br/I/Se compounds": 14,
+  "Ketones and aldehydes (n-pi*)": 13,
+  "Sulfur compounds (thioethers, thiophenes, phenothiazines)": 12,
+  "Aza- and oxa-heteroaromatics (phenazines, pyrazines, furans)": 9,
+  "Polycyclic aromatic hydrocarbons": 9,
+  "Si/Ge/P-centred aryls": 3,
+  "Aromatic acids, esters and imides": 2,
+  "Triarylboranes": 2
+ },
+ "kp_tier": {
+  "measured": 59,
+  "estimate": 28
+ },
+ "baseline_MAE": 0.9303287733071428,
+ "main": {
+  "model": "Extra trees",
+  "features": "Physics",
+  "n_features": 31,
+  "MAE_mean": 0.5246935065895764,
+  "RMSE_mean": 0.7070249693701249,
+  "R2_mean": 0.6820564368101242,
+  "Spearman_mean": 0.7224353992302618,
+  "bias_mean": -0.035010880717423185,
+  "MAE_sd": 0.022739802395377578,
+  "RMSE_sd": 0.03242874520286441,
+  "R2_sd": 0.029580564379428017,
+  "Spearman_sd": 0.02771983305762099,
+  "bias_sd": 0.022285738914991533,
+  "LOCO": {
+   "Arylamines and N-donor heterocycles (carbazole, phenoxazine, acridan)": {
+    "MAE": 0.3561488238057192,
+    "RMSE": 0.42730506285796205,
+    "R2": -0.24540066976528152,
+    "Spearman": -0.0601336468606734,
+    "bias": 0.1325574246987492,
+    "n": 23
+   },
+   "Aza- and oxa-heteroaromatics (phenazines, pyrazines, furans)": {
+    "MAE": 0.6701883500062737,
+    "RMSE": 0.8707007477066996,
+    "R2": -0.8997393918725818,
+    "Spearman": -0.5570066518960165,
+    "bias": 0.2631686956933958,
+    "n": 9
+   },
+   "Heavy-atom Br/I/Se compounds": {
+    "MAE": 0.7854592393205947,
+    "RMSE": 0.9418245063758415,
+    "R2": -0.0868366871213162,
+    "Spearman": 0.4405297030076203,
+    "bias": -0.7069653627152899,
+    "n": 14
+   },
+   "Ketones and aldehydes (n-pi*)": {
+    "MAE": 1.5803350580940172,
+    "RMSE": 1.82411954992264,
+    "R2": -0.08936811593093963,
+    "Spearman": 0.6193197501792206,
+    "bias": -1.2469370827869,
+    "n": 13
+   },
+   "Polycyclic aromatic hydrocarbons": {
+    "MAE": 0.8094406701434493,
+    "RMSE": 0.9235612744656325,
+    "R2": -3.044926664693075,
+    "Spearman": -0.6245226097015943,
+    "bias": 0.7620426552243751,
+    "n": 9
+   },
+   "Si/Ge/P-centred aryls": {
+    "MAE": 0.35356454565964374,
+    "RMSE": 0.43080629951369837,
+    "R2": -0.2637970527790383,
+    "Spearman": 0.5,
+    "bias": 0.2307678835835545,
+    "n": 3
+   },
+   "Sulfur compounds (thioethers, thiophenes, phenothiazines)": {
+    "MAE": 0.6545277775742465,
+    "RMSE": 0.7234918391450995,
+    "R2": -0.17878381392211007,
+    "Spearman": 0.18181818181818185,
+    "bias": 0.2522551317966677,
+    "n": 12
+   }
+  },
+  "LOCO_overall": {
+   "MAE": 0.7465529662946926,
+   "RMSE": 0.9891716200477029,
+   "R2": 0.38254719210174515,
+   "Spearman": 0.6023816311630062,
+   "bias": -0.12183866259761345,
+   "n": 83
+  }
+ },
+ "main_cv_by_class": {
+  "Aromatic acids, esters and imides": {
+   "MAE": 0.8272222298496932,
+   "RMSE": 1.0280076536060994,
+   "R2": -12.078122988479313,
+   "Spearman": NaN,
+   "bias": 0.8272222298496932,
+   "n": 2
+  },
+  "Arylamines and N-donor heterocycles (carbazole, phenoxazine, acridan)": {
+   "MAE": 0.29844006397147266,
+   "RMSE": 0.3548639040755886,
+   "R2": 0.14107217834786712,
+   "Spearman": 0.4445819445772349,
+   "bias": -0.026445860440766352,
+   "n": 23
+  },
+  "Aza- and oxa-heteroaromatics (phenazines, pyrazines, furans)": {
+   "MAE": 0.629386832762832,
+   "RMSE": 0.7608620628184012,
+   "R2": -0.4506680764694724,
+   "Spearman": -0.3666666666666667,
+   "bias": -0.11780466416627439,
+   "n": 9
+  },
+  "Heavy-atom Br/I/Se compounds": {
+   "MAE": 0.3360543145848861,
+   "RMSE": 0.4441902677499087,
+   "R2": 0.7582522757359549,
+   "Spearman": 0.8681318681318682,
+   "bias": -0.10166201701810643,
+   "n": 14
+  },
+  "Ketones and aldehydes (n-pi*)": {
+   "MAE": 0.9609380345567821,
+   "RMSE": 1.2029589766488855,
+   "R2": 0.5262276634878592,
+   "Spearman": 0.6960116625691227,
+   "bias": -0.29744546072981903,
+   "n": 13
+  },
+  "Polycyclic aromatic hydrocarbons": {
+   "MAE": 0.4661232670668814,
+   "RMSE": 0.5356606423957073,
+   "R2": -0.3606884521548537,
+   "Spearman": 0.05063696835418332,
+   "bias": 0.09142684158614028,
+   "n": 9
+  },
+  "Si/Ge/P-centred aryls": {
+   "MAE": 0.41532846859915495,
+   "RMSE": 0.508162096651914,
+   "R2": -0.7584004427805859,
+   "Spearman": -1.0,
+   "bias": 0.18063655444751384,
+   "n": 3
+  },
+  "Sulfur compounds (thioethers, thiophenes, phenothiazines)": {
+   "MAE": 0.48863645736414085,
+   "RMSE": 0.6109171767394405,
+   "R2": 0.1595119122930806,
+   "Spearman": 0.5804195804195805,
+   "bias": 0.008271367009769373,
+   "n": 12
+  },
+  "Triarylboranes": {
+   "MAE": 0.4942755302401405,
+   "RMSE": 0.6340187243080263,
+   "R2": -2.014173419421938,
+   "Spearman": NaN,
+   "bias": 0.397078635762496,
+   "n": 2
+  }
+ },
+ "y_scrambling": {
+  "real_MAE": 0.5246935065895764,
+  "scrambled_MAE_mean": 1.0987475069029304,
+  "scrambled_MAE_min": 0.9857229551345068,
+  "p_value": 0.047619047619047616
+ },
+ "learning_curve": [
+  {
+   "train_fraction": 0.3,
+   "n_train_mean": 20.75,
+   "MAE_mean": 0.6599066757774648,
+   "MAE_sd": 0.1334060784212538
+  },
+  {
+   "train_fraction": 0.45,
+   "n_train_mean": 31.45,
+   "MAE_mean": 0.6097468289397787,
+   "MAE_sd": 0.11256343810779276
+  },
+  {
+   "train_fraction": 0.6,
+   "n_train_mean": 41.9,
+   "MAE_mean": 0.588160387973345,
+   "MAE_sd": 0.12858565446201156
+  },
+  {
+   "train_fraction": 0.75,
+   "n_train_mean": 51.7,
+   "MAE_mean": 0.5678709435028082,
+   "MAE_sd": 0.13319367859759668
+  },
+  {
+   "train_fraction": 1.0,
+   "n_train_mean": 69.8,
+   "MAE_mean": 0.5498453057613,
+   "MAE_sd": 0.10197317086907025
+  }
+ ]
+}

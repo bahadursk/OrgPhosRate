@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this dataset or code, please cite it as below and cite the original papers listed in data/sources.csv."
-title: "OrgPhosRate: experimental phosphorescence rate constants (kp) of organic room-temperature phosphors and a kp prediction model"
+title: "OrgPhosRate: an experimental dataset and machine-learning benchmark for predicting phosphorescence rates of purely organic emitters"
 abstract: "Curated, source-traced experimental kp values (kp = Phi_p / (Phi_isc * tau_p)) for heavy-metal-free organic phosphors with RDKit-validated structures, organised by molecular class, plus a comparative benchmark of machine-learning models for kp."
 type: software
 authors:

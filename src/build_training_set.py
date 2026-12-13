@@ -1,15 +1,5 @@
 """Assemble the kp training set from the unified dataset (data/orgphosrate_kp_dataset.csv).
 
-Row rules (documented in the manuscript):
-- kp present, SMILES validated by RDKit (tentative structures dropped), single neutral molecule
-  (salts and multi-component co-crystals dropped).
-- Source S00 (2013 low-temperature protocol, later revised by the same authors) excluded.
-- Room temperature (270-320 K) and a solid host (solutions, neat liquids and CT co-crystals dropped).
-- Isotopologues map to their protio skeleton for grouping. Deuteration changes knr much more than kp,
-  so they stay as separate measurements in the same CV group.
-Molecule-level target = median log10(kp) over all rows for that exact structure (isotope-aware). When a
-structure has rows with kp_source reported/derived, only those are used ('measured' tier); otherwise its
-rows with kp_source = estimate (Phi_isc assumed = 1 - Phi_f) are used ('estimate' tier).
 Outputs: training_rows.csv (row level), training_molecules.csv (molecule level), training_set_log.txt,
 and the 'used' column of sources.csv.
 """
@@ -43,6 +33,9 @@ def main():
     k = k[k.source_id != 'S00']; log.append(f'excluding S00 (2013 protocol): {len(k)}')
     k = k[k.temperature_K.isna() | k.temperature_K.between(270, 320)]; log.append(f'room temperature only: {len(k)}')
     k = k[~k.state.isin(['solution', 'liquid', 'CT cocrystal'])]; log.append(f'solid hosts only: {len(k)}')
+    ex = k.training_exclusion.fillna('').astype(str).str.len() > 0
+    log.append(f'excluded (duplicate measurement, upper limit, or kp not measured for that sample): {int(ex.sum())}')
+    k = k[~ex]; log.append(f'after verification exclusions: {len(k)}')
     k['smiles_iso'] = k.canonical_smiles
     k['smiles_protio'] = k.canonical_smiles.map(protio)
     k['log10_kp'] = np.log10(k['kp_s-1'])
@@ -85,7 +78,6 @@ def main():
             return 'no data extracted'
         return 'no RT solid-state kp for a single neutral molecule'
     src['used'] = [used(r) for r in src.itertuples()]
-    src = src.drop(columns=[c for c in ('access_status', 'data_extracted', 'extraction') if c in src])
     src.to_csv(os.path.join(DATA, 'sources.csv'), index=False)
 
     log += [f'final rows: {len(rows)} ({int(rows.used_for_target.sum())} used for molecule targets)',

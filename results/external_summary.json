@@ -1,0 +1,17 @@
+{
+ "n": 12,
+ "removed_as_in_training": [
+  "pyrene",
+  "phenanthrene",
+  "benzophenone"
+ ],
+ "main": {
+  "MAE": 0.6809550860478897,
+  "spearman": 0.9230769230769231
+ },
+ "TDDFT": {
+  "MAE": 0.2678347541331032,
+  "spearman": 0.9440559440559443
+ },
+ "mean_predictor_MAE": 1.2489149963043564
+}

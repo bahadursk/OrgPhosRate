@@ -1,4 +1,4 @@
-"""Training-pool variants and uncertainty calibration for the leading models (manuscript Table 3, SI).
+"""Training-pool variants and uncertainty calibration for the leading models.
 
 Pools: measured only | measured + estimates (default) | estimates down-weighted (w = 0.5) |
        + RT solution-phase kp | + RT solution + 77 K benchmark.
@@ -20,7 +20,8 @@ from benchmark_models import (OUT, cv_folds, fit_predict, load_all, loco_folds, 
                               run_cv)
 from feature_sets import FEATURE_SETS, assemble  # noqa: E402
 
-FSET = os.environ.get('KP_FSET', 'Physics + kISC')
+from model_selection import select_main  # noqa: E402
+FSET = os.environ.get('KP_FSET') or select_main(os.path.join(OUT, 'model_comparison.csv'))[1]  # released model's features
 MODELS = os.environ.get('KP_VARIANT_MODELS', 'Extra trees;LightGBM;Gaussian process').split(';')
 KET = 'Ketones and aldehydes (n-pi*)'
 

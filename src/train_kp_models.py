@@ -1,11 +1,10 @@
-"""Train, validate and save the released kp models (run benchmark_models.py first for the full comparison).
+"""Train, validate and save the released kp model (run benchmark_models.py first for the full comparison).
 
-Released models (chosen by the lowest grouped-CV MAE in results/benchmark/model_comparison.csv):
-  kp_model.joblib       Extra trees on physics descriptors + TADF kISC, fluorescence kr and RTP tau_p transfer
-                        features + GFN2-xTB descriptors (needs tblite for new molecules)
-  kp_model_fast.joblib  Extra trees on physics descriptors + TADF kISC transfer (RDKit only, no xTB)
-Validation for both: grouped 5-fold CV by protio skeleton (10 repeats), leave-one-class-out (LOCO).
-For the main model also: y-scrambling, learning curve, permutation importance on held-out folds.
+Released model:
+  kp_model.joblib       chosen from results/benchmark/model_comparison.csv by the rule in model_selection.py
+                        (currently extra trees on the physics-informed RDKit descriptors)
+Validation: grouped 5-fold CV by protio skeleton (10 repeats), leave-one-class-out (LOCO), y-scrambling and a
+learning curve.
 """
 import json
 import os
@@ -16,7 +15,6 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
-from sklearn.inspection import permutation_importance
 from sklearn.metrics import mean_absolute_error
 
 warnings.filterwarnings('ignore')
@@ -28,21 +26,21 @@ from features import CLASS_SHORT  # noqa: E402
 from pools import solid  # noqa: E402
 
 OUT = os.path.join(D, '..', 'results')
-MAIN = ('Extra trees', 'Physics + all transfer + xTB')
-FAST = ('Extra trees', 'Physics + kISC')
+from model_selection import select_main  # noqa: E402
+MAIN = select_main(os.path.join(D, '..', 'results', 'benchmark', 'model_comparison.csv'))
 
 
 def main():
     mol = solid().reset_index(drop=True)
     y, groups, cls = mol.log10_kp.values, mol.smiles_protio.values, mol.molecular_class.values
-    B = blocks(mol.smiles.tolist(), need={'phys', 'kisc', 'kr', 'taup', 'xtb'})
+    B = blocks(mol.smiles.tolist(), need={'phys'})
     folds, lfolds = cv_folds(groups), loco_folds(cls)
     summary = {'n_structures': int(len(y)), 'n_groups': int(len(set(groups))),
                'n_classes': mol.molecular_class.value_counts().to_dict(),
                'kp_tier': mol.kp_tier.value_counts().to_dict(),
                'baseline_MAE': float(np.mean([metrics(y, o)['MAE'] for o in run_cv(make_models()['Mean baseline'], B['phys'], y, folds)[0]]))}
     out = mol[['smiles', 'name', 'molecular_class', 'kp_tier', 'source_ids', 'n_measurements', 'log10_kp', 'log10_kp_sd']].copy()
-    for tag, (mname, fname) in (('main', MAIN), ('fast', FAST)):
+    for tag, (mname, fname) in (('main', MAIN),):
         X = assemble(B, FEATURE_SETS[fname])
         X = X.loc[:, X.std() > 0]
         model = make_models(0)[mname]
@@ -63,7 +61,7 @@ def main():
         final = clone(model).fit(X, y)
         joblib.dump({'model': final, 'columns': list(X.columns), 'features': fname, 'name': mname,
                      'blocks': FEATURE_SETS[fname], 'train_log10_kp_range': [float(y.min()), float(y.max())]},
-                    os.path.join(OUT, 'kp_model.joblib' if tag == 'main' else 'kp_model_fast.joblib'), compress=3)
+                    os.path.join(OUT, 'kp_model.joblib'), compress=3)
         if tag == 'main':
             Xm, model_m = X, model
             pd.concat([mol[['smiles', 'name', 'molecular_class']], X], axis=1).to_csv(os.path.join(OUT, 'features_used.csv'), index=False)
@@ -96,14 +94,6 @@ def main():
             errs.append(mean_absolute_error(y[te], m.predict(Xm[te]))); ntr.append(int(tr.sum()))
         lc.append(dict(train_fraction=frac, n_train_mean=float(np.mean(ntr)), MAE_mean=float(np.mean(errs)), MAE_sd=float(np.std(errs))))
     summary['learning_curve'] = lc
-    # permutation importance on held-out folds (one CV repeat)
-    imps = []
-    for tr, te in folds[0]:
-        m = clone(model_m).fit(Xm.iloc[tr], y[tr])
-        pi = permutation_importance(m, Xm.iloc[te], y[te], n_repeats=20, random_state=0, scoring='neg_mean_absolute_error')
-        imps.append(pi.importances_mean)
-    imp = pd.DataFrame({'importance_MAE': np.mean(imps, 0), 'sd_over_folds': np.std(imps, 0)}, index=Xm.columns)
-    imp.sort_values('importance_MAE', ascending=False).to_csv(os.path.join(OUT, 'permutation_importance.csv'))
     out['class_short'] = out.molecular_class.map(CLASS_SHORT)
     out.to_csv(os.path.join(OUT, 'oof_predictions.csv'), index=False)
     json.dump(summary, open(os.path.join(OUT, 'summary.json'), 'w'), indent=1, default=float)
