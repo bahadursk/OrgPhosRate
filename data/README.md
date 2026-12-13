@@ -8,7 +8,7 @@ reported.
 | Column | Meaning |
 |---|---|
 | record_id | Row identifier (R0001 …) |
-| molecular_class | One of nine classes assigned from the structure (Table S1 of the paper) |
+| molecular_class | One of nine classes assigned from the structure |
 | source_id, doi, citation, source_loc | Paper (see sources.csv), its DOI and citation, and the table, figure or page the values come from |
 | label, name | Compound label used in the paper, and its name |
 | smiles, smiles_status | SMILES as entered; valid, tentative (substituent position or salt form assumed) or missing |

@@ -4,8 +4,6 @@ Machine-learning prediction of the **phosphorescence rate constant kp** (s⁻¹)
 
 kp = Φp / (Φisc · τp). The model predicts log10 kp from a SMILES string.
 
-> This repository accompanies the manuscript *OrgPhosRate: an experimental dataset and machine-learning benchmark for predicting phosphorescence rates of purely organic emitters*.
-
 ## Installation
 
 ```bash
