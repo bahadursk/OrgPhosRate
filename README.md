@@ -41,6 +41,20 @@ python train_kp_models.py        # released model, y-scrambling, learning curve
 python evaluate_external.py      # 77 K external predictions
 ```
 
+## Make the figures
+
+After the models have been rebuilt (previous section), the figures of the manuscript and Supporting Information are
+drawn from `data/` and `results/`:
+
+```bash
+cd src
+python make_figures.py           # all figures (PNG and PDF) and OrgPhosRate_figure_metadata.xlsx in figures/
+python export_figure_data.py     # optional: source data of every figure panel in figure_data/
+```
+
+`python make_figures.py --print-defaults` lists every style setting (fonts, sizes, colours, axis ranges, file
+formats); change any of them with `python make_figures.py --config style.json`.
+
 ## Contents
 
 | Folder | Contents |
@@ -49,7 +63,7 @@ python evaluate_external.py      # 77 K external predictions
 | `results/` | released model `kp_model.joblib`, model summary and benchmark tables |
 | `notebooks/` | notebook that rebuilds the kp models |
 | `examples/` | example input for `predict.py` |
-| `src/` | all code |
+| `src/` | all code, including the figure scripts |
 
 ## Licence
 

@@ -4,6 +4,10 @@ __pycache__/
 .DS_Store
 kp_predictions.csv
 
+# Generated figures
+figures/
+figure_data/
+
 # Data files are kept private for now
 data/*
 !data/README.md
