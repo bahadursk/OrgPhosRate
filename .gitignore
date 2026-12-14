@@ -3,3 +3,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 kp_predictions.csv
+
+# Data files are kept private for now
+data/*
+!data/README.md
