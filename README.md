@@ -43,12 +43,12 @@ python evaluate_external.py      # 77 K external predictions
 
 ## Make the figures
 
-After the models have been rebuilt (previous section), the figures of the manuscript and Supporting Information are
-drawn from `data/` and `results/`:
+After the models have been rebuilt (previous section), Figures 3–7 and Supporting Information Figure S1 are drawn
+from `data/` and `results/`:
 
 ```bash
 cd src
-python make_figures.py           # all figures (PNG and PDF) and OrgPhosRate_figure_metadata.xlsx in figures/
+python make_figures.py           # Figures 3-7 and S1 (PNG and PDF) and OrgPhosRate_figure_metadata.xlsx in figures/
 python export_figure_data.py     # optional: source data of every figure panel in figure_data/
 ```
 

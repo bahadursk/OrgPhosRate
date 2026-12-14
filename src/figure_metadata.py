@@ -12,7 +12,6 @@ Sheets
   Data_<fig>    one sheet per figure with every plotted value: points, lines, bars, heatmap cells, error bars,
                 shaded bands and text annotations, with colour, marker and the molecule name where there is one
 """
-import os
 import re
 
 import numpy as np
@@ -22,15 +21,12 @@ from matplotlib.colors import to_hex
 FIGS = {}      # figure name -> dict(info=..., panels=[...], data=[...])
 LABELS = '_orgphosrate_labels'
 SOURCES = {
-    'fig1_workflow': 'schematic (counts from data/sources.csv and results/summary.json; example structures from data/training_molecules.csv; inset from results/oof_predictions.csv)',
-    'fig_class_structures': 'data/training_molecules.csv (structure drawn with RDKit from smiles_protio)',
-    'fig2_dataset': 'data/training_molecules.csv; data/training_rows.csv',
-    'fig3_model_comparison': 'results/benchmark/model_comparison.csv; results/benchmark/mpnn_comparison.csv',
-    'fig4_parity': 'results/oof_predictions.csv',
+    'fig3_dataset': 'data/training_molecules.csv; data/training_rows.csv',
+    'fig4_model_comparison': 'results/benchmark/model_comparison.csv; results/benchmark/mpnn_comparison.csv',
+    'fig5_parity': 'results/oof_predictions.csv',
     'fig6_external_pooling': 'results/external_predictions.csv; results/benchmark/data_variants.csv',
-    'fig_uncertainty_learning': 'results/benchmark/uncertainty_oof.csv; results/summary.json (learning_curve)',
-    'figS3_class_bias': 'results/benchmark/cv_by_class.csv; results/benchmark/model_comparison.csv',
-    'toc_graphic': 'schematic (no data)',
+    'fig7_uncertainty_learning': 'results/benchmark/uncertainty_oof.csv; results/summary.json (learning_curve)',
+    'figS1_class_bias': 'results/benchmark/cv_by_class.csv; results/benchmark/model_comparison.csv',
 }
 
 
@@ -213,7 +209,7 @@ def write_workbook(path, cfg=None, manuscript_names=None):
         for n, f in FIGS.items():
             d = pd.DataFrame(f['data'])
             if d.empty:
-                d = pd.DataFrame([{'figure': n, 'element': 'none', 'item': 'schematic drawing, no plotted data'}])
+                d = pd.DataFrame([{'figure': n, 'element': 'none', 'item': 'no plotted data'}])
             d = d[[c for c in order if c in d.columns] + [c for c in d.columns if c not in order]]
             d.to_excel(xw, sheet_name=f'Data_{n}'[:31], index=False)
         for ws in xw.book.worksheets:

@@ -1,4 +1,4 @@
-"""Publication figures (PNG 300 dpi + vector PDF), organised by molecular class.
+"""Figures 3-7 and S1 of the manuscript (PNG 300 dpi + vector PDF), organised by molecular class.
 Inputs: results/ from train_kp_models.py, evaluate_external.py, benchmark_models.py, mpnn_benchmark.py, data_variants.py.
 
 Every visual setting (fonts, sizes, colours, markers, axis limits, labels, light/dark style, file formats, which
@@ -23,7 +23,6 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib import colors as mcolors  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -72,23 +71,22 @@ JOURNALS = {
 
 # Figure name -> size in inches used in the manuscript (7.0 in = ACS double column, 17.78 cm)
 ORIGINAL_SIZE = {
-    'fig1_workflow': (7.09, 3.39), 'fig_class_structures': (7.0, 6.3), 'fig2_dataset': (7.0, 3.1),
-    'fig3_model_comparison': (7.0, 3.3), 'fig4_parity': (7.0, 3.8), 'fig6_external_pooling': (7.0, 3.6),
-    'fig_uncertainty_learning': (7.0, 2.6), 'figS3_class_bias': (7.0, 3.2), 'toc_graphic': (3.15, 1.57),
+    'fig3_dataset': (7.0, 3.1), 'fig4_model_comparison': (7.0, 3.3), 'fig5_parity': (7.0, 3.8),
+    'fig6_external_pooling': (7.0, 3.6), 'fig7_uncertainty_learning': (7.0, 2.6), 'figS1_class_bias': (7.0, 3.2),
 }
 ALL_FIGURES = list(ORIGINAL_SIZE)
 MANUSCRIPT_NAME = {
-    'fig1_workflow': 'Figure1_workflow', 'fig_class_structures': 'Figure2_class_structures', 'fig2_dataset': 'Figure3_dataset',
-    'fig3_model_comparison': 'Figure4_model_comparison', 'fig4_parity': 'Figure5_parity',
-    'fig6_external_pooling': 'Figure6_external_pooling', 'fig_uncertainty_learning': 'Figure7_uncertainty_learning',
-    'figS3_class_bias': 'FigureS1_class_bias', 'toc_graphic': 'TOC_graphic',
+    'fig3_dataset': 'Figure3_dataset',
+    'fig4_model_comparison': 'Figure4_model_comparison', 'fig5_parity': 'Figure5_parity',
+    'fig6_external_pooling': 'Figure6_external_pooling', 'fig7_uncertainty_learning': 'Figure7_uncertainty_learning',
+    'figS1_class_bias': 'FigureS1_class_bias',
 }
 
 DEFAULT_CONFIG = {
     'figures': ALL_FIGURES,          # which figures to draw (names as in ORIGINAL_SIZE)
     'out_dir': None,                 # None = OrgPhosRate/figures
     'metadata_xlsx': True,           # also write OrgPhosRate_figure_metadata.xlsx (all plotted values and settings)
-    'file_names': 'repo',            # 'repo' (fig2_dataset), 'manuscript' (Figure2_dataset) or 'both'
+    'file_names': 'repo',            # 'repo' (fig3_dataset), 'manuscript' (Figure3_dataset) or 'both'
     'formats': ['png', 'pdf'],       # any of png, pdf, svg, tiff, eps
     'dpi': 300,                      # for png and tiff
     'font_family': 'DejaVu Sans',    # e.g. Arial, Helvetica, Liberation Sans, Times New Roman, DejaVu Serif
@@ -120,7 +118,7 @@ DEFAULT_CONFIG = {
     'show_stats': True,              # MAE / R2 / rho boxes on parity plots
     'show_legend': True,
     'grid': True,
-    'sizes': {},                     # per figure: {'fig4_parity': {'width_cm': 17.1, 'height_cm': None}}
+    'sizes': {},                     # per figure: {'fig5_parity': {'width_cm': 17.1, 'height_cm': None}}
                                      #   or {'journal': 'RSC', 'columns': 2}; height None keeps the aspect ratio
 }
 
@@ -279,7 +277,7 @@ def stats_text(ax, s):
 # ---------------------------------------------------------------------------------------------------------------
 def fig_dataset(mol, rows):
     g = grp(mol.molecular_class)
-    fig, ax = plt.subplots(1, 3, figsize=figsize('fig2_dataset'), gridspec_kw={'width_ratios': [0.85, 1.45, 1]})
+    fig, ax = plt.subplots(1, 3, figsize=figsize('fig3_dataset'), gridspec_kw={'width_ratios': [0.85, 1.45, 1]})
     lo_h, hi_h = CFG['hist_range']
     bw = CFG['hist_bin']
     bins = np.arange(lo_h, hi_h + 0.01, bw)
@@ -315,7 +313,7 @@ def fig_dataset(mol, rows):
     title(ax[2], f'$k_\\mathrm{{p}}$ vs $E_\\mathrm{{T1}}$ (ρ = {rho:.2f})', 'c')
     class_legend(fig, set(g), y=0.0, ncol=4)
     fig.tight_layout(rect=(0, 0.16, 1, 1), w_pad=0.6)
-    save(fig, 'fig2_dataset')
+    save(fig, 'fig3_dataset')
     return float(rho), int(len(r))
 
 
@@ -323,7 +321,7 @@ def fig_model_comparison(cmp_, mp):
     md_order = DESCRIPTOR_MODELS
     rows = [(t, f) for t in ('CV_MAE', 'LOCO_MAE', 'EXT77K_MAE') for f in ('Morgan fingerprint', 'Physics')]
     rlab = {'CV_MAE': 'CV', 'LOCO_MAE': 'LOCO', 'EXT77K_MAE': '77 K'}
-    fig = plt.figure(figsize=figsize('fig3_model_comparison'))
+    fig = plt.figure(figsize=figsize('fig4_model_comparison'))
     a0 = fig.add_axes([0.155, 0.27, 0.34, 0.63]); a1 = fig.add_axes([0.76, 0.27, 0.23, 0.63])
     M = np.array([[cmp_[(cmp_.features == f) & (cmp_.model == m)][t].mean() if len(cmp_[(cmp_.features == f) & (cmp_.model == m)]) else np.nan
                    for m in md_order] for t, f in rows])
@@ -359,7 +357,7 @@ def fig_model_comparison(cmp_, mp):
     a1.set_xlabel('MAE of ' + KPSYM)
     legend(a1, fontsize=fs(7), loc='upper center', bbox_to_anchor=(0.2, -0.2), ncol=2, columnspacing=1.0, handlelength=1.2)
     title(a1, 'The seven models compared', 'b')
-    save(fig, 'fig3_model_comparison')
+    save(fig, 'fig4_model_comparison')
 
 
 def parity(ax, y, p, g, t, letter, names=None):
@@ -386,70 +384,12 @@ def parity(ax, y, p, g, t, letter, names=None):
 
 def fig_parity(oof):
     y, g = oof.log10_kp.values, grp(oof.molecular_class)
-    fig, ax = plt.subplots(1, 2, figsize=figsize('fig4_parity'))
+    fig, ax = plt.subplots(1, 2, figsize=figsize('fig5_parity'))
     parity(ax[0], y, oof.oof_main.values, g, 'Grouped CV', 'a', oof.name.values)
     parity(ax[1], y, oof.loco_main.values, g, 'Leave one class out', 'b', oof.name.values)
     class_legend(fig, set(g), y=0.0, ncol=4)
     fig.tight_layout(rect=(0, 0.17, 1, 1))
-    save(fig, 'fig4_parity')
-
-
-def _structure_png(smi, w=700, h=440):
-    from io import BytesIO
-    from PIL import Image
-    from rdkit import Chem
-    from rdkit.Chem.Draw import rdMolDraw2D
-    m = Chem.MolFromSmiles(smi)
-    dr = rdMolDraw2D.MolDraw2DCairo(w, h)
-    o = dr.drawOptions()
-    o.clearBackground = True
-    o.setBackgroundColour((1, 1, 1, 0) if CFG['style'] == 'light' else (0.08, 0.08, 0.08, 1))
-    if CFG['style'] == 'dark':
-        o.setSymbolColour((0.95, 0.95, 0.95)); o.updateAtomPalette({6: (0.95, 0.95, 0.95)})
-    o.bondLineWidth = 2
-    o.fixedBondLength = 40
-    o.padding = 0.05
-    rdMolDraw2D.PrepareAndDrawMolecule(dr, m)
-    dr.FinishDrawing()
-    return np.asarray(Image.open(BytesIO(dr.GetDrawingText())))
-
-
-def fig_class_structures(mol, max_heavy=34):
-    """One representative training structure per molecular class: the member closest to the class median
-    log10 kp (measured tier preferred, at most max_heavy heavy atoms so that it can be drawn legibly)."""
-    from rdkit import Chem
-    m = mol.copy()
-    m['cls'] = m.molecular_class.map(CLASS_SHORT)
-    m['nheavy'] = [Chem.MolFromSmiles(s).GetNumHeavyAtoms() for s in m.smiles_protio]
-    med = m.groupby('cls').log10_kp.median().sort_values()
-    picks = []
-    for c in med.index:
-        g = m[(m.cls == c) & (m.nheavy <= max_heavy)]
-        if not len(g):
-            g = m[m.cls == c]
-        prot = g[~g.deuterated.astype(bool)]
-        g = prot if len(prot) else g
-        meas = g[g.kp_tier == 'measured']
-        g = meas if len(meas) else g
-        r = g.iloc[(g.log10_kp - med[c]).abs().argsort().iloc[0]]
-        picks.append((c, int((m.cls == c).sum()), med[c], r))
-    nc = 3
-    nr = int(np.ceil(len(picks) / nc))
-    fig, axs = plt.subplots(nr, nc, figsize=figsize('fig_class_structures'))
-    for ax in axs.ravel():
-        ax.axis('off')
-    for k, (c, n, md, r) in enumerate(picks):
-        ax = axs.ravel()[k]
-        im = ax.imshow(_structure_png(r.smiles_protio), interpolation='lanczos')
-        setattr(im, FM.LABELS, [f'{r["name"]} | {r.smiles_protio} | log10 kp = {r.log10_kp:.2f} | class median = {md:.2f}'])
-        gc = c if c in MAIN_CLS else 'Other classes'
-        ax.set_title(f'{c} (n = {n})', loc='left', fontsize=fs(7.5), color=COL[gc], fontweight='bold')
-        nm = str(r['name']).split(' (')[0]
-        nm = nm if len(nm) <= 32 else nm[:30] + '…'
-        ax.text(0.0, -0.04, f'{nm}\n{KPSYM} = {r.log10_kp:.2f}  (class median {md:.2f})', transform=ax.transAxes,
-                ha='left', va='top', fontsize=fs(7.5) * 0.9, color=INK2)
-    fig.tight_layout(h_pad=2.2, w_pad=1.0)
-    save(fig, 'fig_class_structures')
+    save(fig, 'fig5_parity')
 
 
 def fig_external_pooling(ext, var):
@@ -492,7 +432,7 @@ def fig_external_pooling(ext, var):
 
 
 def fig_uncertainty_learning(uo, lc):
-    fig, ax = plt.subplots(1, 3, figsize=figsize('fig_uncertainty_learning'), gridspec_kw={'width_ratios': [1, 1, 0.9]})
+    fig, ax = plt.subplots(1, 3, figsize=figsize('fig7_uncertainty_learning'), gridspec_kw={'width_ratios': [1, 1, 0.9]})
     y = uo.log10_kp.values
     for a, split, letter in zip(ax[:2], ('CV', 'LOCO'), 'ab'):
         p, s = uo[f'Gaussian process {split} pred'].values, uo[f'Gaussian process {split} sigma'].values
@@ -512,7 +452,7 @@ def fig_uncertainty_learning(uo, lc):
     a.set_xlabel('Training structures'); a.set_ylabel('Held-out MAE (log units)')
     title(a, 'Learning curve, extra trees', 'c')
     fig.tight_layout()
-    save(fig, 'fig_uncertainty_learning')
+    save(fig, 'fig7_uncertainty_learning')
 
 
 def fig_class_errors(cbc, cmp_, mp_loco=None):
@@ -527,7 +467,7 @@ def fig_class_errors(cbc, cmp_, mp_loco=None):
     n = t.loc[keys[0]].set_index('molecular_class').n
     keep = [CLASS_SHORT.get(c, c) for c in n.index if n[c] >= 3]
     B = B[keep]
-    fig, ax = plt.subplots(figsize=figsize('figS3_class_bias'))
+    fig, ax = plt.subplots(figsize=figsize('figS1_class_bias'))
     vmin, vmax = CFG['bias_range']
     cmap = plt.get_cmap(CFG['bias_cmap'])
     im = ax.imshow(B.values, cmap=cmap, vmin=vmin, vmax=vmax, aspect='auto')
@@ -541,39 +481,34 @@ def fig_class_errors(cbc, cmp_, mp_loco=None):
     ax.set_yticks(range(B.shape[0])); ax.set_yticklabels(B.index, fontsize=fs(7.5)); ax.grid(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02); cb.set_label('mean signed error (pred − exp)', fontsize=fs(7.5))
     title(ax, 'Per-class bias under grouped CV (descriptor models, physics descriptors)')
-    save(fig, 'figS3_class_bias')
+    save(fig, 'figS1_class_bias')
 
 
 def main(cfg=None):
     configure(cfg)
     FM.FIGS.clear()
-    if wanted('fig2_dataset'):
+    if wanted('fig3_dataset'):
         mol = pd.read_csv(os.path.join(D, '..', 'data', 'training_molecules.csv'))
         rows = pd.read_csv(os.path.join(D, '..', 'data', 'training_rows.csv'))
         rho, n_et = fig_dataset(mol, rows)
         json.dump({'kp_vs_ET1_spearman': rho, 'n_ET1_rows': n_et}, open(os.path.join(R, 'figure_numbers.json'), 'w'))
-    if wanted('fig_class_structures'):
-        fig_class_structures(pd.read_csv(os.path.join(D, '..', 'data', 'training_molecules.csv')))
-    if wanted('fig3_model_comparison') or wanted('figS3_class_bias'):
+    if wanted('fig4_model_comparison') or wanted('figS1_class_bias'):
         cmp_ = pd.read_csv(os.path.join(RB, 'model_comparison.csv'))
-    if wanted('fig3_model_comparison'):
+    if wanted('fig4_model_comparison'):
         mpf = sorted(f for f in glob.glob(os.path.join(RB, 'mpnn_comparison*.csv')) if not f.endswith('_all.csv'))
         mp = pd.concat([pd.read_csv(f) for f in mpf], ignore_index=True) if mpf else pd.DataFrame()
         mp = mp[mp.model.isin(SELECTED_MPNN)] if len(mp) else mp
         if len(mp) and 'features' not in mp:
             mp['features'] = 'graph'
         fig_model_comparison(cmp_, mp)
-    if wanted('fig4_parity'):
+    if wanted('fig5_parity'):
         fig_parity(pd.read_csv(os.path.join(R, 'oof_predictions.csv')))
     if wanted('fig6_external_pooling'):
         fig_external_pooling(pd.read_csv(os.path.join(R, 'external_predictions.csv')), pd.read_csv(os.path.join(RB, 'data_variants.csv')))
-    if wanted('fig_uncertainty_learning'):
+    if wanted('fig7_uncertainty_learning'):
         fig_uncertainty_learning(pd.read_csv(os.path.join(RB, 'uncertainty_oof.csv')), json.load(open(os.path.join(R, 'summary.json')))['learning_curve'])
-    if wanted('figS3_class_bias'):
+    if wanted('figS1_class_bias'):
         fig_class_errors(pd.read_csv(os.path.join(RB, 'cv_by_class.csv')), cmp_)
-    if wanted('fig1_workflow') or wanted('toc_graphic'):
-        import make_schematic
-        make_schematic.main(CFG)
     if CFG.get('metadata_xlsx'):
         x = FM.write_workbook(os.path.join(out_dir(), 'OrgPhosRate_figure_metadata.xlsx'), CFG, MANUSCRIPT_NAME)
         if x:
